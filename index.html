@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Devil is a software developer who builds apps. Get in touch to talk about your app idea." />
+    <link rel="icon" href="data:," />
+    <title>Devil — Software Developer &amp; App Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f7fa;
+        --surface: #ffffff;
+        --surface-2: #eceff4;
+        --ink: #101623;
+        --muted: #55617a;
+        --line: #d9dfe9;
+        --accent: #e4572e;
+        --accent-ink: #ffffff;
+        --accent-soft: #fdeee8;
+        --blue: #2451e6;
+        --shadow: 0 24px 60px rgba(16, 22, 35, 0.14);
+        --phone-bg: #ffffff;
+        --phone-ink: #101623;
+        --phone-muted: #7a8499;
+        --grid-dot: rgba(16, 22, 35, 0.13);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0e16;
+          --surface: #121826;
+          --surface-2: #1a2233;
+          --ink: #eef2f9;
+          --muted: #a3aec2;
+          --line: #263146;
+          --accent: #ff6b3d;
+          --accent-ink: #1a0d07;
+          --accent-soft: #2b1a12;
+          --blue: #7aa2ff;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+          --phone-bg: #141b2a;
+          --phone-ink: #eef2f9;
+          --phone-muted: #8d99b1;
+          --grid-dot: rgba(238, 242, 249, 0.12);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+        line-height: 1.08;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      p { margin: 0; }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 64px;
+      }
+      .brand {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .brand .dot { color: var(--accent); }
+      .nav-links { display: flex; align-items: center; gap: 4px; }
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--muted);
+        padding: 10px 14px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+      .nav-links a.nav-cta {
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 20px;
+        margin-left: 8px;
+      }
+      .nav-links a.nav-cta:hover { background: var(--accent); color: var(--accent-ink); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+        background-size: 26px 26px;
+        mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+        padding-top: 72px;
+        padding-bottom: 80px;
+      }
+      .hello {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        color: var(--blue);
+        margin-bottom: 18px;
+      }
+      .hello .prompt { color: var(--accent); font-weight: 600; }
+      h1 {
+        font-size: clamp(44px, 6.4vw, 76px);
+        font-weight: 800;
+      }
+      h1 .accent { color: var(--accent); }
+      .role {
+        margin-top: 20px;
+        font-size: clamp(19px, 2.4vw, 23px);
+        font-weight: 600;
+      }
+      .lede {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 34em;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 13px 26px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { background: var(--ink); color: var(--bg); }
+      .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+      .btn-ghost:hover { border-color: var(--ink); }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .hero-email {
+        margin-top: 22px;
+        font-size: 15px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+      }
+      .hero-email a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14.5px;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1.5px solid var(--accent);
+        padding: 6px 0;
+        word-break: break-all;
+      }
+      .hero-email a:hover { color: var(--accent); }
+
+      /* ---------- Hero code card ---------- */
+      .code-card {
+        background: #101623;
+        color: #dbe4f5;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        max-width: 460px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .code-head .lamp { width: 12px; height: 12px; border-radius: 50%; }
+      .code-head .lamp:nth-child(1) { background: #ff5f57; }
+      .code-head .lamp:nth-child(2) { background: #febc2e; }
+      .code-head .lamp:nth-child(3) { background: #28c840; }
+      .code-head .file {
+        margin-left: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: #8d99b1;
+      }
+      .code-body {
+        padding: 22px 22px 26px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(13px, 3.4vw, 15px);
+        line-height: 1.85;
+        overflow-x: auto;
+      }
+      .code-body .kw { color: #ff8a5c; }
+      .code-body .prop { color: #7aa2ff; }
+      .code-body .str { color: #8be9a8; }
+      .code-body .punct { color: #8d99b1; }
+      .code-body .indent { padding-left: 22px; display: block; }
+      .code-body a { color: #8be9a8; text-decoration: none; word-break: break-all; }
+      .code-body a:hover { text-decoration: underline; }
+
+      /* ---------- Phone mockup ---------- */
+      .phone-stage { display: flex; justify-content: center; }
+      .phone {
+        width: min(300px, 82vw);
+        aspect-ratio: 300 / 715;
+        background: var(--phone-bg);
+        border: 1px solid var(--line);
+        border-radius: 44px;
+        box-shadow: var(--shadow);
+        padding: 14px;
+        position: relative;
+      }
+      .phone-screen {
+        height: 100%;
+        border-radius: 32px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--phone-bg);
+        border: 1px solid var(--line);
+      }
+      .phone-notch {
+        width: 96px;
+        height: 22px;
+        background: var(--ink);
+        border-radius: 999px;
+        margin: 10px auto 4px;
+        flex: none;
+        opacity: 0.9;
+      }
+      .app-head { padding: 16px 20px 6px; }
+      .app-head .app-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--phone-muted);
+      }
+      .app-head .app-title {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 25px;
+        line-height: 1.15;
+        color: var(--phone-ink);
+        margin-top: 4px;
+      }
+      .app-hero-card {
+        margin: 12px 16px 2px;
+        border-radius: 20px;
+        padding: 18px;
+        color: #fff;
+        background: var(--app-color, #2451e6);
+        transition: background 0.35s ease;
+      }
+      .app-hero-card .big {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 30px;
+        line-height: 1.1;
+      }
+      .app-hero-card .small { font-size: 13px; opacity: 0.88; margin-top: 4px; line-height: 1.45; }
+      .app-rows { padding: 10px 16px; display: grid; gap: 8px; }
+      .app-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--phone-bg);
+      }
+      .app-row .swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: var(--app-color, #2451e6);
+        transition: background 0.35s ease;
+      }
+      .app-row .swatch svg { width: 18px; height: 18px; }
+      .app-row .row-text { min-width: 0; }
+      .app-row .row-title {
+        font-weight: 700;
+        font-size: 14.5px;
+        color: var(--phone-ink);
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .app-row .row-sub { font-size: 12.5px; color: var(--phone-muted); line-height: 1.35; }
+      .app-row .chev { margin-left: auto; color: var(--phone-muted); flex: none; }
+      .app-cta {
+        margin: auto 16px 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 15px;
+        color: #fff;
+        background: var(--app-color, #2451e6);
+        border-radius: 16px;
+        padding: 14px;
+        transition: background 0.35s ease;
+      }
+      .phone-caption {
+        text-align: center;
+        margin-top: 18px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 76px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .section-head { max-width: 640px; margin-bottom: 40px; }
+      .section-head h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800; }
+      .section-head p { margin-top: 14px; color: var(--muted); font-size: 18px; }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .about-copy p + p { margin-top: 16px; }
+      .about-copy { font-size: 18px; color: var(--muted); }
+      .about-copy strong { color: var(--ink); }
+      .principles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .principles li {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 16px;
+        padding: 20px 4px;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .principles .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+        padding-top: 3px;
+      }
+      .principles h3 { font-size: 19px; font-weight: 700; }
+      .principles p { color: var(--muted); font-size: 15.5px; margin-top: 3px; }
+
+      /* What I build */
+      .build-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .build-tabs { display: grid; gap: 10px; }
+      .build-tab {
+        text-align: left;
+        width: 100%;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 20px;
+        min-height: 44px;
+        color: var(--ink);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .build-tab:hover { border-color: var(--muted); }
+      .build-tab[aria-selected="true"] {
+        border-color: var(--tab-color, var(--accent));
+        background: var(--surface);
+        box-shadow: inset 0 0 0 1px var(--tab-color, var(--accent));
+      }
+      .build-tab .tab-title {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 700;
+        font-size: 19px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .build-tab .tab-title .pip {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--tab-color, var(--accent));
+        flex: none;
+      }
+      .build-tab .tab-desc { color: var(--muted); font-size: 15.5px; margin-top: 5px; line-height: 1.55; }
+      .build-tab .tab-features {
+        display: none;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .build-tab[aria-selected="true"] .tab-features { display: flex; }
+      .chip {
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+
+      /* Process */
+      .process { list-style: none; margin: 0; padding: 0; }
+      .process li {
+        display: grid;
+        grid-template-columns: 84px 1fr 1.4fr;
+        gap: 24px;
+        align-items: baseline;
+        padding: 28px 4px;
+        border-top: 1px solid var(--line);
+      }
+      .process li:last-child { border-bottom: 1px solid var(--line); }
+      .process .step {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 34px;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .process h3 { font-size: 22px; font-weight: 700; }
+      .process p { color: var(--muted); }
+
+      /* Contact */
+      .contact-card {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 28px;
+        padding: clamp(36px, 6vw, 64px);
+        text-align: center;
+      }
+      .contact-card h2 { font-size: clamp(32px, 5.4vw, 54px); font-weight: 800; }
+      .contact-card h2 .accent { color: var(--accent); }
+      .contact-card > p {
+        margin: 18px auto 0;
+        max-width: 36em;
+        opacity: 0.78;
+        font-size: 18px;
+      }
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .btn-copy {
+        background: transparent;
+        color: var(--bg);
+        border-color: color-mix(in srgb, var(--bg) 40%, transparent);
+      }
+      .btn-copy:hover { border-color: var(--bg); }
+      .contact-email {
+        margin-top: 26px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(14px, 3.6vw, 17px);
+        word-break: break-all;
+      }
+      .contact-email a { color: inherit; text-decoration: none; border-bottom: 1.5px solid var(--accent); padding: 6px 0; }
+      .copy-status { min-height: 24px; margin-top: 12px; font-size: 14.5px; opacity: 0.85; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 30px 0 40px;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .footer-inner a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 0;
+        display: inline-block;
+        word-break: break-all;
+      }
+      .footer-inner a:hover { color: var(--accent); }
+
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 44px; padding-top: 52px; padding-bottom: 64px; }
+        .about-grid, .build-grid { grid-template-columns: 1fr; gap: 36px; }
+        .process li { grid-template-columns: 56px 1fr; }
+        .process p { grid-column: 2; }
+        section { padding: 56px 0; }
+      }
+      @media (max-width: 560px) {
+        .nav-links a:not(.nav-cta) { display: none; }
+        .hero-actions .btn { flex: 1 1 100%; }
+        .contact-actions .btn { flex: 1 1 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">Devil<span class="dot">.</span></a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#about">About</a>
+          <a href="#build">What I build</a>
+          <a href="#process">Process</a>
+          <a class="nav-cta" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hello"><span class="prompt">&gt;</span> hello, world — I&rsquo;m Devil</p>
+            <h1>I turn ideas into <span class="accent">apps</span> people enjoy using.</h1>
+            <p class="role">Software Developer &middot; App Developer</p>
+            <p class="lede">
+              I design and build mobile apps from the first sketch to a polished,
+              working product — with clean code, a simple interface, and attention
+              to the details that make an app feel right.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:devilking40061@gmail.com?subject=App%20development%20enquiry"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Email me
+              </a>
+              <a class="btn btn-ghost" href="#build">See what I can build</a>
+            </div>
+            <p class="hero-email">
+              <span>Reach me at</span>
+              <a href="mailto:devilking40061@gmail.com">devilking40061@gmail.com</a>
+            </p>
+          </div>
+
+          <div>
+            <div class="code-card">
+              <div class="code-head" aria-hidden="true">
+                <span class="lamp"></span><span class="lamp"></span><span class="lamp"></span>
+                <span class="file">developer.profile</span>
+              </div>
+              <div class="code-body">
+                <span class="kw">developer</span> <span class="punct">{</span>
+                <span class="indent"><span class="prop">name</span><span class="punct">:</span> <span class="str">"Devil"</span><span class="punct">,</span></span>
+                <span class="indent"><span class="prop">role</span><span class="punct">:</span> <span class="str">"App Developer"</span><span class="punct">,</span></span>
+                <span class="indent"><span class="prop">focus</span><span class="punct">: [</span><span class="str">"clean UI"</span><span class="punct">,</span> <span class="str">"reliable code"</span><span class="punct">],</span></span>
+                <span class="indent"><span class="prop">builds</span><span class="punct">:</span> <span class="str">"apps people enjoy"</span><span class="punct">,</span></span>
+                <span class="indent"><span class="prop">contact</span><span class="punct">:</span> <a href="mailto:devilking40061@gmail.com">"devilking40061@gmail.com"</a></span>
+                <span class="punct">}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <section id="about">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>About me</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-copy">
+              <p>
+                I&rsquo;m <strong>Devil</strong>, a software developer who specialises in
+                <strong>app development</strong>. I enjoy taking an idea that exists only
+                as a rough thought and shaping it into something real that people can
+                hold in their hand and use every day.
+              </p>
+              <p>
+                Whether you have a clear plan or just the seed of an idea, I can help
+                you work out what the app should do, how it should feel, and then
+                build it step by step — keeping you in the loop the whole way.
+              </p>
+            </div>
+            <ul class="principles">
+              <li>
+                <span class="num">01</span>
+                <div>
+                  <h3>Simple, friendly interfaces</h3>
+                  <p>An app should explain itself. I keep screens clean and actions obvious.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <div>
+                  <h3>Clean, reliable code</h3>
+                  <p>Well-structured code that&rsquo;s easy to maintain, fix, and grow later.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <div>
+                  <h3>Clear communication</h3>
+                  <p>Regular updates in plain language — you always know where things stand.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">04</span>
+                <div>
+                  <h3>Care for the details</h3>
+                  <p>Loading states, empty screens, small animations — the polish users feel.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I build -->
+      <section id="build">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What I can build for you</h2>
+            <p>
+              A few kinds of apps I can help bring to life. Pick a category to see
+              what yours could look like.
+            </p>
+          </div>
+          <div class="build-grid">
+            <div class="build-tabs" role="tablist" aria-label="App categories" id="buildTabs"></div>
+            <div class="phone-stage">
+              <div>
+                <div class="phone" aria-hidden="true">
+                  <div class="phone-screen" id="phoneScreen2">
+                    <div class="phone-notch"></div>
+                    <div class="app-head">
+                      <div class="app-kicker" id="appKicker2">Business app</div>
+                      <div class="app-title" id="appTitle2">Your business, in their pocket</div>
+                    </div>
+                    <div class="app-hero-card">
+                      <div class="big" id="appBig2">Open for orders</div>
+                      <div class="small" id="appSmall2">Customers browse, book, and buy — right from their phone.</div>
+                    </div>
+                    <div class="app-rows" id="appRows2"></div>
+                    <div class="app-cta" id="appCta2">Get started</div>
+                  </div>
+                </div>
+                <p class="phone-caption" id="phoneCaption2">// concept preview</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>How we&rsquo;d work together</h2>
+            <p>A straightforward process, from first message to finished app.</p>
+          </div>
+          <ol class="process">
+            <li>
+              <span class="step">1</span>
+              <h3>Share your idea</h3>
+              <p>Tell me what you want to build and who it&rsquo;s for. No technical language needed — a rough idea is a great start.</p>
+            </li>
+            <li>
+              <span class="step">2</span>
+              <h3>Plan the app</h3>
+              <p>We agree on the core features and how the screens flow, so there are no surprises later.</p>
+            </li>
+            <li>
+              <span class="step">3</span>
+              <h3>Build &amp; refine</h3>
+              <p>I build the app in stages and share progress along the way, so you can give feedback early and often.</p>
+            </li>
+            <li>
+              <span class="step">4</span>
+              <h3>Launch &amp; improve</h3>
+              <p>Once it&rsquo;s ready, we get it into users&rsquo; hands — then keep improving it based on real feedback.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="contact-card">
+            <h2>Have an app idea?<br />Let&rsquo;s <span class="accent">build it</span> together.</h2>
+            <p>
+              Send me a message about what you have in mind — what the app should do,
+              who it&rsquo;s for, and any timeline you&rsquo;re thinking of. I&rsquo;ll get back to you
+              to talk through the next steps.
+            </p>
+            <div class="contact-actions">
+              <a
+                class="btn btn-primary"
+                href="mailto:devilking40061@gmail.com?subject=App%20development%20enquiry&amp;body=Hi%20Devil%2C%0A%0AI%20have%20an%20app%20idea%20I%27d%20like%20to%20discuss%3A%0A%0A"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Send me an email
+              </a>
+              <button class="btn btn-copy" type="button" id="copyEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy email address
+              </button>
+            </div>
+            <p class="contact-email">
+              <a href="mailto:devilking40061@gmail.com">devilking40061@gmail.com</a>
+            </p>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> Devil — Software Developer &amp; App Developer</span>
+        <a href="mailto:devilking40061@gmail.com">devilking40061@gmail.com</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var EMAIL = "devilking40061@gmail.com";
+
+        var icons = {
+          bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+          calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+          bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+          check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+          clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+          flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+          users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+          message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+          heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+          zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+          search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+          settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>'
+        };
+        var chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+        var categories = [
+          {
+            id: "business",
+            name: "Business apps",
+            color: "#2451e6",
+            desc: "Give your shop, service, or brand its own app — so customers can browse, book, and buy without friction.",
+            features: ["Product catalog", "Bookings & orders", "Customer accounts", "Notifications"],
+            kicker: "Business app",
+            title: "Your business, in their pocket",
+            big: "Open for orders",
+            small: "Customers browse, book, and buy — right from their phone.",
+            rows: [
+              ["bag", "Browse the catalog", "Products with photos & prices"],
+              ["calendar", "Book an appointment", "Pick a time that suits you"],
+              ["bell", "Order updates", "Know the moment it's ready"]
+            ],
+            cta: "Get started"
+          },
+          {
+            id: "productivity",
+            name: "Productivity apps",
+            color: "#0e9f6e",
+            desc: "Tools that help people stay organised — tasks, habits, notes, and routines that are quick to use every day.",
+            features: ["Task lists", "Habit tracking", "Reminders", "Progress stats"],
+            kicker: "Productivity app",
+            title: "Your day, organised",
+            big: "5 of 7 done",
+            small: "Small wins, tracked daily. Keep the streak going.",
+            rows: [
+              ["check", "Today's tasks", "Focus on what matters"],
+              ["flame", "Habit streaks", "12 days and counting"],
+              ["clock", "Smart reminders", "Never miss a deadline"]
+            ],
+            cta: "Plan my day"
+          },
+          {
+            id: "community",
+            name: "Community & social apps",
+            color: "#8b3dff",
+            desc: "Bring people together around a shared interest — profiles, posts, and conversations in one friendly place.",
+            features: ["User profiles", "Posts & feeds", "Messaging", "Groups"],
+            kicker: "Community app",
+            title: "Your people, one place",
+            big: "128 new posts",
+            small: "See what your community is sharing today.",
+            rows: [
+              ["users", "Member profiles", "Find people like you"],
+              ["message", "Group chat", "Talk in real time"],
+              ["heart", "Reactions", "Show some love"]
+            ],
+            cta: "Join the community"
+          },
+          {
+            id: "utility",
+            name: "Utility apps",
+            color: "#e4572e",
+            desc: "One job, done really well. A focused tool that solves a specific problem fast, without the clutter.",
+            features: ["Fast & lightweight", "Works offline", "Simple settings", "No clutter"],
+            kicker: "Utility app",
+            title: "One job, done well",
+            big: "Ready in seconds",
+            small: "Open it, do the thing, get on with your day.",
+            rows: [
+              ["zap", "Instant results", "No waiting around"],
+              ["search", "Quick search", "Find anything fast"],
+              ["settings", "Your preferences", "Set it up your way"]
+            ],
+            cta: "Try it now"
+          }
+        ];
+
+        var tabsEl = document.getElementById("buildTabs");
+
+        function renderPhone(suffix, cat) {
+          document.getElementById("phoneScreen" + suffix).style.setProperty("--app-color", cat.color);
+          document.getElementById("appKicker" + suffix).textContent = cat.kicker;
+          document.getElementById("appTitle" + suffix).textContent = cat.title;
+          document.getElementById("appBig" + suffix).textContent = cat.big;
+          document.getElementById("appSmall" + suffix).textContent = cat.small;
+          document.getElementById("appCta" + suffix).textContent = cat.cta;
+          document.getElementById("appRows" + suffix).innerHTML = cat.rows
+            .map(function (r) {
+              return (
+                '<div class="app-row"><span class="swatch">' + icons[r[0]] + "</span>" +
+                '<span class="row-text"><span class="row-title">' + r[1] + '</span><br />' +
+                '<span class="row-sub">' + r[2] + "</span></span>" + chev + "</div>"
+              );
+            })
+            .join("");
+        }
+
+        function selectCategory(index, focusTab) {
+          var cat = categories[index];
+          var tabs = tabsEl.querySelectorAll(".build-tab");
+          tabs.forEach(function (tab, i) {
+            tab.setAttribute("aria-selected", i === index ? "true" : "false");
+            tab.tabIndex = i === index ? 0 : -1;
+          });
+          if (focusTab) tabs[index].focus();
+          renderPhone("2", cat);
+          document.getElementById("phoneCaption2").textContent = "// concept preview — " + cat.name.toLowerCase();
+        }
+
+        categories.forEach(function (cat, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "build-tab";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          btn.style.setProperty("--tab-color", cat.color);
+          btn.innerHTML =
+            '<span class="tab-title"><span class="pip"></span>' + cat.name + "</span>" +
+            '<span class="tab-desc" style="display:block">' + cat.desc + "</span>" +
+            '<span class="tab-features">' +
+            cat.features.map(function (f) { return '<span class="chip">' + f + "</span>"; }).join("") +
+            "</span>";
+          btn.addEventListener("click", function () { selectCategory(i, false); });
+          btn.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+              e.preventDefault();
+              selectCategory((i + 1) % categories.length, true);
+            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectCategory((i - 1 + categories.length) % categories.length, true);
+            }
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        selectCategory(0, false);
+
+        // Copy email
+        var copyBtn = document.getElementById("copyEmail");
+        var copyStatus = document.getElementById("copyStatus");
+        copyBtn.addEventListener("click", function () {
+          function done(ok) {
+            copyStatus.textContent = ok
+              ? "Copied — " + EMAIL
+              : "Copy didn't work here; the address is " + EMAIL;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(
+              function () { done(true); },
+              function () { done(false); }
+            );
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = EMAIL;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
